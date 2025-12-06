@@ -15,19 +15,17 @@ Adicione a seguinte configuração no `vercel.json` na raiz da sua aplicação p
 
 ```json
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "functions": {
     "api/nullstack.js": {
       "includeFiles": ".production/**"
     }
   },
-  "routes": [
+  "rewrites": [
     {
-      "handle": "filesystem"
-    },
-    {
-      "src": "(.*)",
-      "dest": "api/nullstack.js"
+      "source": "(.*)",
+      "destination": "api/nullstack.js"
     }
   ]
 }

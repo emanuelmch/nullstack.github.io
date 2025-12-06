@@ -15,19 +15,17 @@ Add the following `vercel.json` to the root folder in order to redirect all requ
 
 ```json
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "version": 2,
   "functions": {
     "api/nullstack.js": {
       "includeFiles": ".production/**"
     }
   },
-  "routes": [
+  "rewrites": [
     {
-      "handle": "filesystem"
-    },
-    {
-      "src": "(.*)",
-      "dest": "api/nullstack.js"
+      "source": "(.*)",
+      "destination": "api/nullstack.js"
     }
   ]
 }
